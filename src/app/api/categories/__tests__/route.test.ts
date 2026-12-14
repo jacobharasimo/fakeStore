@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import { server } from '@/test/server';
+import { server } from '@/__tests__/server';
 import { GET } from '../route';
 
 describe('GET /api/categories', () => {

@@ -1,4 +1,4 @@
-import { makeProduct, makeProducts } from '@/test/fixtures';
+import { makeProduct, makeProducts } from '@/__tests__/fixtures';
 import { paginateProducts } from '../paginateProducts';
 
 describe('paginateProducts', () => {

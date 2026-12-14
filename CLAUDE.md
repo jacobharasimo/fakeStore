@@ -25,7 +25,7 @@ Global rules in `~/.claude/CLAUDE.md` apply (TDD, functional tests, API layering
 - `GET /api/products?category=&page=&limit=` returns `{ items, hasMore, total }`. `GET /api/categories`.
 - Plain server functions in `src/lib/` call Fake Store with `revalidate` caching, then filter and paginate. Upstream has no offset and only 20 products. Page size 8.
 - Client: TanStack Query `useInfiniteQuery` and `react-intersection-observer`.
-- Rich grid: config `{ type, afterRow, props }[]`, a type-to-component registry, and a pure `buildGridItems(products, config, columns)`. Columns come from MUI breakpoints. Full-width slots use `grid-column: 1 / -1`.
+- Rich grid (built): banners live in `src/components/banner/` (see its `README.md`). Config in `src/config/banners.ts` is `{ type: BannerType, afterRow, props }[]`; `bannerRegistry` maps type to component and `Banner` renders it with `createElement`; pure `buildGridItems({ products, config, columns, listComplete })` merges banners into the product list. Columns come from `GRID_COLUMNS` / `useGridColumns`. Known limitation: the server render assumes desktop columns, so on mobile the banner can shift once at hydration. Two types exist (`Promo`, `SectionHeader`); each config entry can set `showIfRowMissing: false` to hide the banner when the list is too short for its row (default true: show at the end). Adding a banner type: see the README.
 
 ## UI conventions
 - Build from `@mui/material` so components are rich and reusable. Use MUI primitives directly (`Card`, `Box`, `Rating`, `Button`, `ToggleButtonGroup`, `Skeleton`, `Alert`).
@@ -42,7 +42,7 @@ Global rules in `~/.claude/CLAUDE.md` apply (TDD, functional tests, API layering
 - `npm run dev | build | lint | typecheck | test | test:coverage` (`test:watch` while doing TDD).
 - `typescript` is aliased to `@typescript/typescript6` so ESLint works. `npx tsc` is TypeScript 7.0.2. Do not "fix" this.
 - Next builds with Turbopack. Vite is used only through Vitest. The `@/*` alias maps to `src/`.
-- Tests live in a `__tests__/` folder next to the code they test: `src/**/__tests__/*.test.{ts,tsx}`. Shared test helpers are in `src/test/`. Coverage threshold is 80%.
+- Tests live in a `__tests__/` folder next to the code they test: `src/**/__tests__/*.test.{ts,tsx}`. Shared test helpers (MSW server, fixtures, query wrapper) are in `src/__tests__/`. Coverage threshold is 80%.
 
 ## Deliverables
 - README with local setup, AI tools used and known limitations.

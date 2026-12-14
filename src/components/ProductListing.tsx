@@ -3,18 +3,29 @@
 import { Alert, Box, Button, Container, Skeleton, Stack, Typography } from '@mui/material';
 import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
+import { bannerConfig as defaultBannerConfig } from '@/config/banners';
 import { useCategoryParam } from '@/hooks/useCategoryParam';
+import { useGridColumns } from '@/hooks/useGridColumns';
 import { useInfiniteProducts } from '@/hooks/useInfiniteProducts';
 import { PAGE_SIZE } from '@/lib/constants';
+import { GridItems } from './banner/GridItems';
+import { buildGridItems } from './banner/buildGridItems';
 import { CategoryFilter } from './CategoryFilter';
 import { ProductGrid } from './ProductGrid';
-import { ProductTile } from './ProductTile';
 import type { ProductListingProps } from './types';
 
-export const ProductListing = ({ categories, initialCategory, initialPage }: ProductListingProps) => {
+export const ProductListing = ({
+  categories,
+  initialCategory,
+  initialPage,
+  bannerConfig = defaultBannerConfig,
+}: ProductListingProps) => {
   const [category, setCategory] = useCategoryParam(categories, initialCategory);
   const { products, isLoading, isError, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } =
     useInfiniteProducts({ category, initial: { category: initialCategory, page: initialPage } });
+
+  const columns = useGridColumns();
+  const gridItems = buildGridItems({ products, config: bannerConfig, columns, listComplete: !hasNextPage });
 
   const { ref: endRef, inView } = useInView({ rootMargin: '300px' });
   useEffect(() => {
@@ -39,9 +50,7 @@ export const ProductListing = ({ categories, initialCategory, initialPage }: Pro
 
         {products.length > 0 && (
           <ProductGrid>
-            {products.map((product) => (
-              <ProductTile key={product.id} product={product} />
-            ))}
+            <GridItems items={gridItems} />
           </ProductGrid>
         )}
 

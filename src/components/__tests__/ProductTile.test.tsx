@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { makeProduct } from '@/test/fixtures';
+import { makeProduct } from '@/__tests__/fixtures';
 import { ProductTile } from '../ProductTile';
 
 describe('ProductTile', () => {

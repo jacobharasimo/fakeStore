@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
-import { makeProduct, makeProducts } from '@/test/fixtures';
-import { server } from '@/test/server';
+import { makeProduct, makeProducts } from '@/__tests__/fixtures';
+import { server } from '@/__tests__/server';
 import { GET } from '../route';
 
 const upstream = (products = makeProducts(20)) =>

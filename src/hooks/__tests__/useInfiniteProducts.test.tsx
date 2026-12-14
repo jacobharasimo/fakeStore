@@ -2,9 +2,9 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { paginateProducts } from '@/lib/paginateProducts';
 import type { ProductsPage } from '@/lib/types';
-import { makeProduct, makeProducts } from '@/test/fixtures';
-import { createQueryWrapper } from '@/test/queryWrapper';
-import { server } from '@/test/server';
+import { makeProduct, makeProducts } from '@/__tests__/fixtures';
+import { createQueryWrapper } from '@/__tests__/queryWrapper';
+import { server } from '@/__tests__/server';
 import { useInfiniteProducts } from '../useInfiniteProducts';
 
 const catalog = makeProducts(20);

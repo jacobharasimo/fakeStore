@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
-import { makeProducts } from '@/test/fixtures';
-import { server } from '@/test/server';
+import { makeProducts } from '@/__tests__/fixtures';
+import { server } from '@/__tests__/server';
 import { fetchAllProducts, fetchCategories } from '../fakeStoreClient';
 
 describe('fakeStoreClient', () => {
